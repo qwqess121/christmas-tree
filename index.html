@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Luxury Tree · 3D 圣诞树</title>
+    <meta name="description" content="一棵会呼吸的 3D 粒子圣诞树，拖拽旋转、滚轮缩放，还能把你的照片挂上去。">
+    <meta name="theme-color" content="#050d1a">
+
+    <!-- 分享到社交平台时的预览卡片 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Grand Luxury Tree · 3D 圣诞树">
+    <meta property="og:description" content="一棵会呼吸的 3D 粒子圣诞树，拖拽旋转、滚轮缩放，还能把你的照片挂上去。">
+    <meta property="og:url" content="https://qwqess121.github.io/christmas-tree/">
+    <meta property="og:image" content="https://qwqess121.github.io/christmas-tree/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three/three.module.js",
+            "three/addons/": "./vendor/three/addons/"
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <div class="loader-text">Loading Memories</div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div id="status-info">拖拽旋转 · 滚轮缩放</div>
+
+    <div id="ui-layer">
+        <h1>Merry Christmas</h1>
+
+        <div class="controls-wrapper">
+            <div class="btn-group">
+                <label class="upload-btn">
+                    Select Folder
+                    <input type="file" id="folder-input" webkitdirectory directory multiple>
+                </label>
+
+                <label class="upload-btn">
+                    Select Files
+                    <input type="file" id="file-input" multiple accept="image/*">
+                </label>
+            </div>
+            <div class="btn-group">
+                <button class="upload-btn" id="save-btn" type="button">Save Image</button>
+                <button class="upload-btn" id="help-btn" type="button">Controls</button>
+            </div>
+            <p class="hint-text">
+                拖拽旋转 · 滚轮缩放<br>
+                H 隐藏界面 · T 聚成树 · S 散开
+            </p>
+        </div>
+    </div>
+
+    <!-- 首次进入的引导 -->
+    <div id="onboarding" hidden>
+        <div class="onboarding-card">
+            <h2>一棵会呼吸的圣诞树</h2>
+            <ul class="gesture-list">
+                <li>
+                    <span class="gesture-emoji">🖱️</span>
+                    <strong>拖拽</strong>
+                    <span>旋转视角</span>
+                </li>
+                <li>
+                    <span class="gesture-emoji">🔍</span>
+                    <strong>滚轮</strong>
+                    <span>拉近拉远</span>
+                </li>
+                <li>
+                    <span class="gesture-emoji">📸</span>
+                    <strong>上传照片</strong>
+                    <span>变成金框拍立得挂在树上</span>
+                </li>
+            </ul>
+            <p class="onboarding-note">
+                按 <kbd>T</kbd> 聚成树、<kbd>S</kbd> 散成星云，<kbd>H</kbd> 隐藏界面。
+            </p>
+            <button class="upload-btn onboarding-start" id="onboarding-close" type="button">开始</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
